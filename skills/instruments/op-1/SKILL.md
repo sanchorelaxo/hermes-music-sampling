@@ -1,6 +1,6 @@
 ---
 name: "op-1"
-description: "Use when working with the Teenage Engineering OP-1 portable synthesizer — 13 synth engines, 4 sequencers, 4-track tape recorder, mixer, and wireless radio. Covers synthesis, sequencing, effects, recording, and connectivity."
+description: "Use when working with the Teenage Engineering OP-1 portable synthesizer — 13 synth engines, 4 sequencers, 4-track tape recorder, mixer, wireless radio, te-boot firmware updates and op1r custom firmware. Covers synthesis, sequencing, effects, recording, connectivity, firmware install and recovery."
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -118,7 +118,20 @@ Full reference for COM mode (USB audio interface), Album mode, TE-Boot, MIDI con
 
 **COM modes:** T1=Album, T2=OP-1 (DAW as tape machine), T3=MIDI Controller, T4=Disk.
 
-**TE-Boot:** Hold HELP + CONNECT → firmware update, factory reset, format, test.
+**TE-Boot:** With the OP-1 **off** and USB unplugged, hold **COM while switching on**. Menu: `1` firmware update, `2` function test, `7` factory reset, `8` format drive (`7`/`8` erase all sounds and tape). Firmware update = press `1`, copy the `.op1` onto the ~15 MB upload disk, **eject, then press COM**. COM key, not HELP+CONNECT.
+
+## Custom Firmware (op1r)
+
+The original OP-1 can run [op1r](https://github.com/pcppcp/op1r), a patch of stock R246 adding synth/FX/sequencer plugins, quad + pond LFO, sample editors, 6-channel USB track outs and a second tape machine. Bootloader untouched, so stock always comes back.
+
+Full install, verification and recovery procedure: [references/custom-firmware.md](mdc:references/custom-firmware.md)
+
+Highlights:
+- Backup and patch input is TE's own `op1_246.op1`, SHA-256 `c5315218f825f143b415ca554516541898abee843d3a236df0b54c04e1fb13a9`.
+- Build: `python3 patch_op1.py op1_246.op1 -o op1r-71.op1` (verified output `720a4886…`).
+- **Firmware only installs from te-boot's ~15 MB upload disk** (press `1`), never from the 4 GB disk mode.
+- Verify it booted: capture stream shows **6 channels** on op1r, 2 on stock; boot screen reads `op1r <version>`.
+- Stuck at boot: hold **help** at power-on for safe mode (plugins off, settings untouched).
 
 ## Linux / USB MIDI
 

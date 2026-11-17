@@ -22,16 +22,20 @@ Access internal 4GB drive as a USB mass storage device. Tape recordings appear a
 - **T1**: Enter album mode | **T3**: Play/pause
 - Export entire session as a single file
 
-## TE-Boot Mode (Press and hold HELP + CONNECT simultaneously)
+## TE-Boot Mode (hold COM while powering on)
 
-For firmware updates and factory reset.
+The bootloader. **Access:** make sure the OP-1 is off, unplug USB, wait 3 s, then hold **COM**
+while switching on. (Not HELP+CONNECT.)
 
-| Function | Access |
-|----------|--------|
-| Firmware update | Press UPDATE (displayed in TE-Boot) |
-| Factory reset | Press FACTORY RESET |
-| Format internal drive | Press FORMAT |
-| Function test | Press TEST |
+| Function | Key | Notes |
+|----------|-----|-------|
+| Firmware update | `1` | Connect USB → a ~15 MB "OP-1 Disk" RAM disk appears → copy a `.op1` file → eject → **press COM** |
+| Function test | `2` | Follow on-screen instructions |
+| Factory reset | `7` | **Erases all user content**; recreates the file structure, reboots in tape mode |
+| Format internal drive | `8` | **Erases all user content AND the firmware**; reinstall afterwards |
+
+Only te-boot's upload disk installs firmware. A `.op1` copied to the 4 GB disk mode is silently
+ignored. Full procedure, checksums, verification and recovery: [custom-firmware.md](mdc:custom-firmware.md)
 
 ## Tempo Mode
 
