@@ -177,6 +177,15 @@ the card stays in the unit. Prefer USB when the unit is connected, fall back to
 a mounted card, and report *which* one is in use — a UI that cannot say why a
 send will fail is worse than no UI.
 
+**Two USB modes, one VID/PID.** The Spotykach enumerates as USB MIDI by default
+(`amidi -l` shows `Spotykach MIDI 1`; no serial node) and only enters CDC ACM
+transfer mode (a `/dev/ttyACM*` node appears) after the SysEx
+`enter_transfer_mode` handshake. VID/PID `0483:5740` is present in both modes.
+Detect presence by scanning the USB device tree for `0483:5740`, never by gating
+on a ttyACM or `/dev/serial/by-id/` entry — both are transfer-mode-only, so a
+serial-only probe falsely reports a MIDI-mode unit as absent. A MIDI-mode unit
+is present and ready (a write auto-switches it to transfer mode), not absent.
+
 ```bash
 # what can take a sample right now: present/absent usb + card, and the choice
 python3 tools/sample_tool.py --status --json
