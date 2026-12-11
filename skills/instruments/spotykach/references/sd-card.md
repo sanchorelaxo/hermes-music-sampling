@@ -104,6 +104,29 @@ mid_ps_a
 | `slc_mn_a` | Disable polyphony in Slice mode (Deck A) | 0 / 1 | 0 |
 | `slc_mn_b` | Disable polyphony in Slice mode (Deck B) | 0 / 1 | 0 |
 
+## Recommended microSD cards
+
+Support is still being hardened; this list tracks community reports. The card must be
+inserted **before** power-on to be recognised. Tested and reliable up to **32GB FAT32** — a
+32GB card holds roughly **21 hours** of Spotykach audio. Larger cards may work but are untested.
+
+**Working:** SanDisk Ultra (32/64/128/256GB), SanDisk Extreme (32/64/128GB), SanDisk Edge
+(8GB), Kingston SDC10 (32GB), Toshiba M203 (16GB), Samsung EVO Plus (128GB — initial errors,
+then fine).
+
+**Reported failing:** PNY Elite (32GB), Netac Pro (16GB), generic / off-brand (2/32GB). The
+PNY cards were readable but froze the unit for ~15 s.
+
+### Formatting a card larger than 32GB to FAT32
+
+Windows refuses to format volumes over 32GB as FAT32 via the built-in dialog. Use
+**guiformat** (ridgecrop.co.uk, community-tested) — no options, formats to FAT32 in seconds.
+
+- **macOS:** Disk Utility → View → Show All Devices → select the *physical drive* (not a
+  volume) → Erase → format **MS-DOS (FAT)**, scheme **Master Boot Record** (important for 32GB+).
+- **Linux:** GNOME Disks → format as "Compatible with all systems and devices (FAT)"; KDE
+  Partition Manager → partition → Format → fat32; or GParted (works across distros).
+
 ## WAV.builder Web App
 
 A third-party web app (by Jon Waterschoot) for managing Spotykach samples — converts audio to the correct format, maintains folder structure, and offers a basic editor (trim, normalize, fades, automation, seamless looping). Still in heavy development; use with caution.

@@ -13,7 +13,7 @@ metadata:
 # Synthux Spotykach — Looping Playground
 
 **Manufacturer:** [Synthux](https://synthux.academy) (Roey Tsemah & Vlad Litvinenko)  \
-**Manual:** https://tsemah.notion.site/Spotykach-Manual-22c6331933b880c59108c0de25102bb5
+**Manual:** https://bleeptools.github.io/spotykach-manual/ (interactive — browse by control, by mode, or by concept)
 
 Spotykach is a screenless, dual-deck looper built for hands-on sound exploration. Two recording decks (A and B), each with its own transport, effects, and trigger sequencer. The word "spotykach" is Ukrainian for "something that makes one stumble."
 
@@ -40,6 +40,10 @@ Spotykach is a screenless, dual-deck looper built for hands-on sound exploration
 **Reset button (back):** short press = reboot · long press = firmware-update mode.
 
 **⚠️ Headphones out is stereo TRS only — do not use a TS mono cable.**
+
+**Audio inputs are two mono (TS) jacks**, not stereo TRS. The marketing phrase "2 recording decks (both stereo)" refers to the *pair* of inputs together, not to TRS jacks — no TRS cable is required.
+
+**Not yet implemented (planned for future firmware):** the two Gate **Out** jacks and the Spotykach logo pad. There is also no dedicated "clear buffer" function — powering off and on clears the buffers.
 
 ## When to Use
 
@@ -71,9 +75,43 @@ Each deck can be in one of three modes (color shown on the deck's LED ring):
 | **Slice** | Blue | Clocked sampler/looper — pitch independent of speed (time-stretch/pitch-shift). Polyphonic by default (3 voices/deck); mono/poly via **alt+size** |
 | **Drift** | Purple | Granular generator — multiple grains stretch micro-movements into texture |
 
+## Mixing and routing
+
+Routing depends on the **routing switch** (set physically, never auto-detected from the cable) and on which inputs are connected. Three positions:
+
+- **Left** — two independent mono decks. Each deck outputs to its same-named jack; the a/b fader is only an output volume control (no mixing happens).
+- **Center** — stereo / a single source feeding both decks. Input **a** is the left channel, **b** the right. Both decks' outputs are mixed — left to out a, right to out b — balanced by the a/b fader (and its dedicated CV input).
+- **Right** — **Generative Stereo** mode: same as Center, plus automatic per-deck panning (below).
+
+**Input mirroring:** input **a** is wired so that if a cable is plugged into *only* a, its signal is mirrored to input **b** internally — both decks get the same signal. Plug separate sources into a and b to give each deck its own input.
+
+**Output trim pots:** a trim pot under each output jack attenuates or amplifies that output. Feed line level and use the trim pots to bring it up to Eurorack level.
+
+### Generative stereo panning
+
+With the routing switch all the way right, each deck's output is auto-panned, shaped differently per mode. Pan speed is set with `tap + cycle b`, amount with `tap + glow b`:
+
+- **Reel** — glides continuously left ↔ right.
+- **Slice** — jumps left / right at a varying interval and amount.
+- **Drift** — every grain gets an independent random pan, widening the texture.
+
+## Concepts
+
+Cross-cutting ideas the manual calls out as their own facet:
+
+- **Visual catch-up (knob hijacking)** — a red LED-ring segment shows when a knob's physical position differs from the stored value; the parameter won't move until you turn to where the red disappears. See Deck Controls.
+- **Alt — secondary functions** — holding `alt` puts a second role on a knob/pad (quantized pitch, grain size, Slice mono/poly, overdub feedback, arm, resample, effect latch).
+- **Key Beat & launch quantization** — the quarter note where quantized actions actually trigger. See Clock, Tempo, Metronome.
+- **Polyphony in Slice mode** — 3 voices with voice stealing; `alt+size` toggles mono/poly.
+- **Overdubbing** — `alt+play` layers over a playing loop; `alt+mix` sets decay feedback. See Recording.
+- **Deck-to-deck recording (resampling)** — `alt+reverse` records the other deck's output. See Recording.
+- **Generative stereo panning** — automatic panning in Generative Stereo mode. See Mixing and routing.
+- **External clock source** — `alt+tap` cycles internal / TRS (4PPQN) / MIDI (24PPQN). See External clock.
+
 ## Playback & Triggering
 
 - Tap **play** or **reverse** to toggle loop playback in that direction. Tapping the active pad stops; tapping the opposite pad switches direction.
+- Un-selecting **reverse** does not fall back to play — it stops playback (a live-performance UX question the creator is still considering).
 - **trig** pad = one-shot pass. Behavior by mode:
   - **Reel:** re-triggers playback from the start.
   - **Slice mono** (alt+size full CCW): re-triggers. **Slice poly** (alt+size full CW): triggers up to 3 voices (voice stealing).
@@ -95,9 +133,9 @@ Most knobs are multifunction; a **visual catch-up** system prevents jumps — a 
 | Knob | Reel | Slice | Drift | Alt function |
 |------|------|-------|-------|--------------|
 | **Pitch/Speed** | Speed+pitch (CW=faster) | Pitch only (pitch shift) | Like Reel (subtler) | Quantized pitch: −2oct, −1oct, −5th, 0, +5th, +1oct, +2oct |
-| **Position** | Loop start | Loop start (quantized to 1/8) | Middle of the grain cloud | — |
+| **Position** | Loop start | Loop start (quantized to 1/8 of record-time tempo) | Middle of the grain cloud (grains weighted to center) | — |
 | **Size** | Loop length (exponential) | Loop length (rounded to 16ths, linear) | Grain spread (linear) | Grain size |
-| **Envelope** | Loop fade in/out | Loop fade in/out | 0 = suspended drone state | Envelope length |
+| **Envelope** | off→fade-out→fade-in/out→fade-in | off→fade-out→fade-in/out→fade-in | 0 = suspended (trig ignored) | Envelope length |
 | **Mix** | Input↔buffer balance | Input↔buffer balance | Input↔buffer balance | Overdub feedback |
 
 **Position/size CV switch:** Up = CV controls position · Down = CV controls size · Center = CV controls both.
@@ -114,6 +152,7 @@ Two internal sources (A and B), patchable via output jacks. Each has two LFO wav
 - **cycle** knob = LFO frequency; **alt + cycle** = clock-synced (1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 3, 4 bars).
 - **glow** knob = attenuator.
 - **Envelope follower:** listens to the same-named deck's output *after* the mix knob. **cycle** controls attack/release, **glow** compensates quiet sources.
+- **Follower↔LFO switch can jump:** the follower's output tracks input volume, so toggling between follower and LFO can cause a sudden jump in modulation amount.
 
 **CV inputs:** position/size · gate in (like trig) · mix · v·oct (pitch/speed) · a/b fader.
 
@@ -146,6 +185,8 @@ The clock (always running once powered) drives Slice-mode playback/recording and
 - **Tempo** (internal clock only, 20–250 BPM): tap **tap** button · or hold **tap** + turn **cycle A** · or (Slice, sample loaded) hold **tap** + turn the deck's **size** knob — ring shows dots, one per quarter note (each 4th dot white); pick e.g. 8 dots for a 2-bar loop.
 - **Key Beat / launch quantization:** hold **tap** + turn **mix A**. 1 white dot = every quarter (default); white + colored dots = longer interval (1 white + 3 color = every 4/4 bar); fully CCW = 1/16th subdivision (no Key Beat).
 - **Metronome volume:** hold **tap** + turn **glow A**.
+
+**Slice loop length rounds down.** In Slice mode loop size is a whole count of 1/16th notes at the tempo set when the sample was recorded/loaded, and rounds *down* (to avoid trailing silence) — so a loop's tail can be cut off when switching from Reel to Slice. To play the full loop in tempo sync, set the length with `tap + size` (see Setting the tempo above).
 
 ### External clock
 
@@ -602,7 +643,8 @@ instrument, and it is applied as a **second pass over the already-sliced segment
 
 | Document | Source |
 |----------|--------|
-| Manual (digital) | https://tsemah.notion.site/Spotykach-Manual-22c6331933b880c59108c0de25102bb5 |
+| Manual (interactive) | https://bleeptools.github.io/spotykach-manual/ |
+| Manual (Notion source) | https://tsemah.notion.site/Spotykach-Manual-22c6331933b880c59108c0de25102bb5 |
 | Firmware | https://tsemah.notion.site/p/Spotykach-Firmware-2396331933b880d89f04f61ecf0f58e6 |
 | Firmware releases | https://github.com/Synthux-Academy/Spotykach/releases |
 | WAV.builder (sample manager) | https://jonwaterschoot.github.io/spotykach_WAV_builder/ |
