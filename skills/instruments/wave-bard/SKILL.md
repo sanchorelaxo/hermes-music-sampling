@@ -228,9 +228,9 @@ Full editor guide, upload steps, and tips: [references/web-app.md](mdc:reference
 
 | Document | Source |
 |----------|--------|
-| Quickstart Guide | `/home/rjodouin/Downloads/kastle2-stuff/manual-kastle2-wavebard-quickstart-web.pdf` |
-| Complete Manual | `/home/rjodouin/Downloads/kastle2-stuff/manual-kastle2-wavebard-web.pdf` |
-| Cookbook (recipes) | `/home/rjodouin/Downloads/kastle2-stuff/kastle2-wavebard-cookbook.pdf` |
-| Patch Sheets | `/home/rjodouin/Downloads/kastle2-stuff/kastle2-wavebard-patchsheet.pdf` |
+| Quickstart Guide | `~/Downloads/kastle2-stuff/manual-kastle2-wavebard-quickstart-web.pdf` |
+| Complete Manual | `~/Downloads/kastle2-stuff/manual-kastle2-wavebard-web.pdf` |
+| Cookbook (recipes) | `~/Downloads/kastle2-stuff/kastle2-wavebard-cookbook.pdf` |
+| Patch Sheets | `~/Downloads/kastle2-stuff/kastle2-wavebard-patchsheet.pdf` |
 | Sample Loader Web App | [apps.bastl-instruments.com/wave-bard-sample-loader](https://apps.bastl-instruments.com/wave-bard-sample-loader/) |
 | GitHub (open-source) | [github.com/bastl-instruments/kastle2](https://github.com/bastl-instruments/kastle2) |

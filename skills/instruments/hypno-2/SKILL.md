@@ -16,7 +16,7 @@ Sleepy Circuits Hypno 2 hardware video synthesizer and re-sampler. Built on Rasp
 
 **Manufacturer:** [Sleepy Circuits](https://sleepycircuits.com/hypno-2)  
 **Docs:** [docs.sleepycircuits.com/hypno2](https://docs.sleepycircuits.com/hypno2)  
-**PDF manual:** `/home/rjodouin/Downloads/current_music_docs/Hypno 2 Manual (V0.100).pdf` (V0.100, firmware v0.0.163)
+**PDF manual:** `~/Downloads/current_music_docs/Hypno 2 Manual (V0.100).pdf` (V0.100, firmware v0.0.163)
 
 ## When to Use
 
@@ -113,7 +113,7 @@ Full recipes: [references/patch-recipes.md](mdc:references/patch-recipes.md)
 
 ## Resources
 
-- PDF manual: `/home/rjodouin/Downloads/current_music_docs/Hypno 2 Manual (V0.100).pdf`
+- PDF manual: `~/Downloads/current_music_docs/Hypno 2 Manual (V0.100).pdf`
 - Online: https://docs.sleepycircuits.com/hypno2
 - GitHub docs (community): https://github.com/teafella/sleepy-docs/tree/main/hypno2
 - GitHub binaries (h2ctl): https://github.com/teafella/sleepy_binaries/tree/main/h2/h2ctl

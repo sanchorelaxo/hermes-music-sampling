@@ -16,7 +16,7 @@ reverse-engineered ("learned") content in this directory wherever they differ.
 - **Official editor repo:** `~/Documents/git/quneo-qt6-editor/`
   (https://github.com/Muse-Kinetics/quneo-qt6-editor) — Linux-capable Qt6 fork of
   the KMI QuNeo Editor. Native Linux build (no Wine). `bash install.sh` to build.
-- **Official protocol reference:** `/home/rjodouin/.hermes/skills/music/midi-controller/references/QuNeo_Official_Protocol.md`
+- **Official protocol reference:** `~/.hermes/skills/music/midi-controller/references/QuNeo_Official_Protocol.md`
 - **Authoritative SysEx facts:** PRESET_LENGTH = **1279** (not 1515); header
   `F0 00 01 5F 7A 1E 00`; product ID 0x1E (30); 7-bit encoder `SX_ENCODE_LEN=7`
   with automatic high-bits-byte emission; 16-bit KMI CRC init `0xFFFF` high-byte-first;

@@ -3,7 +3,7 @@
 Reverse engineering of the Mezzz controller firmware image
 `hypno2-binary-Latest.bin` (3,134,448 bytes, sha256
 `bf7f116b549eab54a37ecd487146ba5166d6cf0fd738a06713fb5e962bd3594d`).
-Project work lives in `/home/rjodouin/Documents/git/hypno2-firmware-re/`
+Project work lives in `~/Documents/git/hypno2-firmware-re/`
 (`INTERFACE.md`, `UML-diagrams.html`).
 For the Mezzz's *user-facing* controls (knobs, center/L/R buttons, trigger
 pages, Hypno Emulation UI), see [mezzz-controller.md](mezzz-controller.md) —

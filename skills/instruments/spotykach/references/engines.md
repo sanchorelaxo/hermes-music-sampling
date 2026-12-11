@@ -14,7 +14,7 @@ build and are documented here for completeness.
 For the **full upstream control map of every engine** — the exact knob/pad/switch
 remappings, hold-macro missions, LED legends, and clock/routing behaviour — the
 verbatim upstream doc for each engine is vendored in
-[references/engines/](/home/rjodouin/Documents/git/hermes-music-sampling/skills/instruments/spotykach/references/engines/)
+[references/engines/](~/Documents/git/hermes-music-sampling/skills/instruments/spotykach/references/engines/)
 (`<engine>.md`, e.g. `edrums.md`, `delay.md`). Use those when you need the
 device-level detail; keep this file as the at-a-glance map.
 

@@ -460,7 +460,7 @@ The downstream mixer reconstructs full precision from the two channels. Preserve
 
 `circle`, `square`, `poly`, `sin`, `tan`, `star-bright`, `octagrams`, `phantom-star`, `fbm`, `fractal-pyramid`, `radar1`, `smaller-waterfall`, `ether-energy`.
 
-Local archive: `/home/rjodouin/Downloads/hypno2_fx_DLs/shaders/gen/`
+Local archive: `~/Downloads/hypno2_fx_DLs/shaders/gen/`
 
 ### User-Style Generative Shaders (e.g. `ether-energy.frag`)
 
@@ -551,7 +551,7 @@ Symptom → probe, don't guess:
 
 - Hypno 2 instrument skill: [SKILL.md](../SKILL.md)
 - GLSL quick reference: `references/glsl-quickref.md`
-- Hypno 2 manual PDF: `/home/rjodouin/Downloads/current_music_docs/Hypno 2 Manual (V0.100).pdf`
+- Hypno 2 manual PDF: `~/Downloads/current_music_docs/Hypno 2 Manual (V0.100).pdf`
 - Online docs: https://docs.sleepycircuits.com/hypno2
 - ShaderToy (reference only — must adapt): https://www.shadertoy.com/
 - GLSL ES spec: https://registry.khronos.org/OpenGL-Refpages/es3/

@@ -152,7 +152,7 @@ Write and test custom shaders on-device.
 
 ## Resources
 
-- PDF manual: `/home/rjodouin/Downloads/current_music_docs/Hypno 2 Manual (V0.100).pdf`
+- PDF manual: `~/Downloads/current_music_docs/Hypno 2 Manual (V0.100).pdf`
 - Online manual: https://docs.sleepycircuits.com/hypno2
 - GitBook docs: https://sleepycircuits.gitbook.io/sleepy-circuits/hypno2/hypno-2-manual
 - Product page: https://sleepycircuits.com/hypno-2

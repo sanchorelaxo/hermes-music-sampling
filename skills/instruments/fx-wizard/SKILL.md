@@ -142,10 +142,10 @@ Full CC table, note mapping, and clock sync: [references/midi-cc.md](mdc:referen
 
 | Document | Source |
 |----------|--------|
-| Quickstart Guide | `/home/rjodouin/Downloads/kastle2-stuff/manual-kastle2-fxwizard-quickstart.pdf` |
-| Complete Manual | `/home/rjodouin/Downloads/kastle2-stuff/manual-kastle2-fxwizard-web.pdf` |
-| Cookbook (recipes) | `/home/rjodouin/Downloads/kastle2-stuff/kastle2_fxwizard_cookbook.pdf` |
-| Patch Sheets | `/home/rjodouin/Downloads/kastle2-stuff/kastle2_fxwizard_patchsheet.pdf` |
-| PO Sync Guide | `/home/rjodouin/Downloads/kastle2-stuff/kastle2-po-sync-guide.pdf` |
+| Quickstart Guide | `~/Downloads/kastle2-stuff/manual-kastle2-fxwizard-quickstart.pdf` |
+| Complete Manual | `~/Downloads/kastle2-stuff/manual-kastle2-fxwizard-web.pdf` |
+| Cookbook (recipes) | `~/Downloads/kastle2-stuff/kastle2_fxwizard_cookbook.pdf` |
+| Patch Sheets | `~/Downloads/kastle2-stuff/kastle2_fxwizard_patchsheet.pdf` |
+| PO Sync Guide | `~/Downloads/kastle2-stuff/kastle2-po-sync-guide.pdf` |
 | Web App (patterns) | [apps.bastl-instruments.com/fx-wizard-chamber](https://apps.bastl-instruments.com/fx-wizard-chamber/) |
 | GitHub (open-source) | [github.com/bastl-instruments/kastle2](https://github.com/bastl-instruments/kastle2) |
