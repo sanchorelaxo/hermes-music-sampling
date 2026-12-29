@@ -216,15 +216,17 @@ the original MAC. If it does, NVS came through intact.
 Rollback is always the factory app slice at `0x10000`, or the full 4 MB restore
 image (`mezzz_factory_restore_4mb.bin`) at `0x0`.
 
-**What v2.5.2 ships:** a single controller image, `H2CTLV2.8.bin` == `Latest.bin`,
-3,134,448 bytes, sha256 `2c01bc68…` — see the login-gated 2.9 above; the public
-package is one release behind the Mezzz.
+**Note on what a vidOS package ships:** v2.5.2 carries one controller image,
+`H2CTLV2.8.bin` == `Latest.bin`, 3,134,448 bytes, sha256 `2c01bc68…`, which is one
+release behind and broken on 8 MB units. Always take 2.9 from the login-gated
+firmware page instead.
 
 **Post-update health check:** `cat /opt/VIDOS/version.txt`, `systemctl is-active
 vidos`, `pgrep -c main.out`, then `tail /opt/VIDOS/release/log.txt` for
 `Display 0: 60.x flips/sec`. `Resources/.system/crash_logs/` gains a
 `crash_log_*.txt` auto-save **every 60 s** during normal running — size growth
 there is not a crash; look for `Crash log saved to:` in `log.txt` instead.
+
 ## BLE interface
 
 - Advertises **`Mezzz`** normally, **`Sleepy Hypno2`** in Hypno Emulation mode.
