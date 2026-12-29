@@ -1,6 +1,15 @@
-# Hypno 2 — Factory Shader Library Reference
+# Hypno 2 - Factory Shader Library Reference (vidOS 2.5.x)
 
-The Hypno 2 ships with a foundational factory library. The core 5 shapes and 5 FX shaders from Hypno 1 are all present, plus additional shaders added for Hypno 2. Shaders are loaded per-channel from the file browser. Custom .frag shaders can be added and edited in the built-in shader editor.
+The Hypno 2 ships with a foundational factory library. The core shapes and the FX feedback
+family from Hypno 1 are all present, plus 2.5 additions. Shaders are loaded from the file
+browser, and **where they land is decided by what they declare**, not by the folder you opened:
+
+- a shader that makes its own image loads on **Channel 1 or 2**
+- an effect, one that takes a picture in, loads on **Main**, where it sees the mixed output of
+  both channels
+
+Touching an effect while a channel is selected still loads it on Main and says so. Main refuses
+a shader that reads no image, since it would cover both channels.
 
 ## FX Shaders (Main Track / Mixer)
 
@@ -27,15 +36,26 @@ Loaded on Channels 1 and 2. These are 2D oscillator shapes that generate video f
 | `noise.frag` | Fractal Noise | Perlin/simplex noise field generator |
 | `sampler.frag` | Sampler | Video/image sampler for loaded media. **CCs 0–2 reserved** for loop in, framerate, loop out. Shader params start at CC 3. |
 
-## Custom Shaders
+## Custom Shaders (2.5)
 
-- `.frag` files must be valid GLSL fragment shaders
-- Uniform names become parameter labels in the UI (underscores become spaces)
-- 5 uniforms maximum (beyond the built-in resolution/time uniforms)
-- Example uniforms: `uniform float x_offset;`, `uniform float rotation;`
-- Built-in editor: syntax highlighting, live preview, compile error display
-- Custom shaders respect the same mod CC offset rule (mod CC = base CC + 66)
+- `.frag` files must be valid GLSL fragment shaders; the built-in editor has syntax highlighting,
+  live compile and the error log inline
+- Uniform names become parameter labels (underscores become spaces)
+- Custom shaders respect the mod CC offset rule (mod CC = base CC + 66)
+- Shaders are classified in the background, so a large folder does not stall the UI
+- **ISF** (`.fs`, `.isf`) builds its knobs from the shader's own INPUTS and takes CCs in
+  declaration order from CC 1 (CC 0 stays blank); a colour takes 4 CCs, a point 2. It does not
+  inherit the factory x offset, crop or mirror set unless it declares them
 
-> **Shader parameter count rule:** Shaders can expose 0–5 custom uniforms. When fewer than 5 are exposed, unused CCs show `---` in the UI.
+## Failed shaders
 
-> **Shader development skill:** See [shader-dev/SKILL.md](shader-dev/SKILL.md) for comprehensive GLSL techniques, Hypno 2 constraints, and ready-to-run `.frag` templates. Covers noise generators, SDF shapes, domain warping, Voronoi, edge detection, blend modes, time animation, and audio-reactive patterns — all optimized for the Pi 5 GPU.
+A shader that does not compile gets a red warning icon in the file list and its name goes grey,
+and that state is remembered between visits. The left/right arrows skip it. The channel title
+turns red and a warning icon replaces the BPM readout at the top right; tap it to read the shader
+log. You can still load it from the browser to try again; the warning clears itself once it
+compiles or you edit it.
+
+> **Shader development skill:** See [shader-dev/SKILL.md](shader-dev/SKILL.md) for GLSL
+> techniques, Hypno 2 constraints and ready-to-run `.frag` templates. Covers noise generators,
+> SDF shapes, domain warping, Voronoi, edge detection, blend modes, time animation and
+> audio-reactive patterns, tuned for the Pi 5 GPU.

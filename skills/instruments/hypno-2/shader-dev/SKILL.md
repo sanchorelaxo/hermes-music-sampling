@@ -551,8 +551,7 @@ Symptom → probe, don't guess:
 
 - Hypno 2 instrument skill: [SKILL.md](../SKILL.md)
 - GLSL quick reference: `references/glsl-quickref.md`
-- Hypno 2 manual PDF: `~/Downloads/current_music_docs/Hypno 2 Manual (V0.100).pdf`
-- Online docs: https://docs.sleepycircuits.com/hypno2
+- Hypno 2 manual (authority, V2.5): https://docs.sleepycircuits.com/sleepy-docs/hypno-2-manual
 - ShaderToy (reference only — must adapt): https://www.shadertoy.com/
 - GLSL ES spec: https://registry.khronos.org/OpenGL-Refpages/es3/
 - Inigo Quilez articles: https://iquilezles.org/articles/

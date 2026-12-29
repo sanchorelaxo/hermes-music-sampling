@@ -1,148 +1,108 @@
-# Hypno 2 — Mezzz Wireless Controller Reference
+# Mezzz Wireless Controller - Reference (firmware 2.9)
 
-Sleepy Circuits Mezzz is a handheld Bluetooth (BLE) MIDI controller with 8 haptic push-encoder knobs, 8 knob banks per channel (1,024 CC parameters), and a built-in IMU gyroscope. Mezzz has a dedicated Hypno Emulation Mode on Channel 16 that mirrors the Hypno's UI layout for intuitive wireless control.
+Handheld controller for the Hypno 2 and vidOS, from Sleepy Circuits. 8 haptic encoders around
+a center button, an IMU, BLE MIDI, and a USB serial link that vidOS reads.
 
-> **Device relationship (don't conflate the two):** the **Mezzz** is a *separate
-> physical device* — a handheld **controller** (ESP32-S3 MCU) — that wirelessly
-> controls the **Hypno 2**, which is the video synthesizer itself (a Raspberry
-> Pi 5 running vidOS). The Mezzz connects to the Hypno 2 over **BLE MIDI**
-> (Hypno Emulation, CH 16) and, when USB-connected, over **USB serial
-> (`/dev/ttyACM0`)** to vidOS. This reference covers the Mezzz's user-facing
-> controls; its internal firmware (flash layout, custom GATT UUIDs, MIDI map,
-> presets/combos) is documented separately in [firmware.md](firmware.md).
+- **Current firmware: v2.9** (2026-12-25). Units ship with **v2.0.0** and are usually several
+  releases behind.
+- **Patch notes:** <https://docs.sleepycircuits.com/sleepy-docs/mezzz-firmware-and-vidos-patch-notes>
+- **Manual:** <https://docs.sleepycircuits.com/sleepy-docs/mezzz-manual> (PDF is still 1.4 and
+  predates the 2.6+ combos)
+- **Releases are login-gated** on shadygram.com / docs.sleepycircuits.com: user pill top right,
+  then Firmware, then "Flash Firmware" (WebSerial, Chrome class browser) or "Download .bin".
 
-**Manufacturer:** [Sleepy Circuits](https://sleepycircuits.com/mezzz)
-**Docs:** [docs.sleepycircuits.com/mezzz/manual](https://docs.sleepycircuits.com/mezzz/manual)
-**PDF manual (V1.4):** [Dropbox link](https://www.dropbox.com/scl/fi/lnbu7nvizg67lt33c3rl4/MezzzManualV1.4.pdf?rlkey=lcjhh2zhxxlnudxayur86amof&dl=1)
-**Price:** $360 USD
+## Firmware timeline, and what each release changed for the user
 
-## Connection Setup (BLE MIDI)
+| Version | Date | What changed |
+|---|---|---|
+| 2.0.0 | 2026-05-14 | Official controller firmware for legacy iOS vidOS; Hypno 2 sync echo on MIDI channel switch |
+| 2.6.0 | 2026-05-23 | IMU drives per-encoder CC on all three axes (quaternion swing-twist, no gimbal lock). New combo set. Saved axis maps reset on upgrade |
+| 2.7.0 | 2026-05-23 | IMU axis maps are **per MIDI channel**; LEFT+RIGHT+CENTER no longer toggles the IMU lock as a side effect; page nav sends raw off-by-one values so a host can wrap to its own page count; init-channel reset broadcasts CC 0 across 0..127 |
+| 2.8.0 | 2026-06-03 | Lock on **tap** instead of lock on hold |
+| 2.9 | 2026-12-25 | Hypno 2 fw 2.5 sync fixes; center-button random is switched off while connected to a Hypno 2 |
 
-Hypno 2 has built-in Bluetooth (BLE MIDI Central + Peripheral). No adapter required.
+Do not judge a Mezzz by an old image bundled inside a vidOS release: the `os/h2ctl/Latest.bin`
+in the Hypno 2 package can be a release or two behind, and on an 8 MB production unit the 2.8.0
+build left the panel dark. 2.9 flashes and runs correctly. See
+[firmware.md](mdc:references/firmware.md) for the verified procedure.
 
-1. Hypno 2: Settings → Bluetooth → toggle ON
-2. Mezzz: Power on (switch left = ON), ensure Bluetooth is enabled
-3. Put Mezzz in pairing mode (advertises as BLE MIDI device)
-4. Hypno 2: Accept connection popup when it appears
-5. Mezzz vibrates and center LED glows white when connected
+## Combos (2.6 and later)
 
-Manage connection under Settings → MIDI Devices (per-device In/Out toggles, sync enable).
+| Gesture | Result |
+|---|---|
+| Encoder tap | Reset that CC to 63 (center) |
+| LEFT short tap | Previous page |
+| RIGHT short tap | Next page (raw off-by-one value; the host wraps) |
+| LEFT long hold | Channel down |
+| RIGHT long hold | Channel up |
+| Quick tap LEFT + RIGHT, no encoder | Toggle IMU lock (older builds: red center LED when on) |
+| Hold LEFT + RIGHT, tap an encoder | Cycle that encoder's IMU axis through X, Y, Z, off |
+| Hold center + turn a knob | Settings menu (haptics, LED brightness, engine resolution scale) |
+| Hold center + tap a side button | Program change up or down |
+| Hold 2 neighbouring encoders, then tap encoders | Send the Hypno-style preset notes (48 of them) |
+| Center tap | Map overlay on screen; when a Hypno 2 is connected the center random is disabled in 2.9 |
 
-> **WIDI Bud Pro alternative:** If direct Bluetooth is unreliable, plug a WIDI Bud Pro into a Hypno 2 USB-A port as a BLE MIDI bridge. Useful in crowded 2.4 GHz environments or for range issues.
+With IMU lock on, the inner LED ring shows live R/G/B fill bars per mapped axis. CC wraps past
+full swing.
 
-## Hypno Emulation Mode (CH 16)
+## The IMU, in practice
 
-Mezzz Channel 16 is dedicated to Hypno control. The Mezzz UI changes to mirror the Hypno's video engine layout.
+Per encoder, per MIDI channel, an axis is assigned (X, Y or Z) or off. Tilt the unit and that
+encoder's CC moves. Because it is per channel and per axis, one tilt can drive up to eight
+different parameters if you want, or just one.
 
-- 2 pages are "locked" on Mezzz to create a Hypno-like UI
-- Tap a knob: Toggle shape/feedback modes
-- Combo gesture: Toggle "Button Patch" ON/OFF
+Two things bite:
 
-Maps directly to Hypno 2 Main track (MIDI Ch 16) — the global mixer and feedback shader.
+- Mappings are saved in NVS and **reset on some upgrades** (2.6 changed the struct). Re-arm after flashing.
+- On the Hypno 2 the page/channel it lands on decides which parameter moves, so set the map with the Hypno 2 already on the track you want.
 
-## MIDI Channel Mapping
+## What a Mezzz sends, in order of preference
 
-Use Mezzz side buttons (hold L or R) to switch MIDI channels.
+1. **BLE MIDI** to the Hypno 2 (Settings > Bluetooth > pair), with Hypno mode mirroring the
+   Hypno 2's LEDs and the Hypno's MIDI channel auto-detected by a note-off chirp and echo.
+2. **USB serial to vidOS** on the Hypno 2 over `/dev/ttyACM0` at 115200 8N1. The wire carries a
+   simple line protocol rather than MIDI: `/cv <ch> <val>`, `/aux <n> <val>`, `/bt <idx> <state>`,
+   `/tr <idx> <val>`, `/enc <idx> <dir> <float>`, `/i2s <a> <b> <c> <d>`.
+3. **Wired MIDI** through the USB port to other instruments, non-Sleepy gear included.
 
-### CH 16 — Main / Mixer (Hypno Emulation Mode)
+Serial output is not a reliable health signal: v2.0.0 and v2.9 are silent at idle, while the
+2.8.0 build streamed `/cv` and `/i2s` continuously. Judge the unit by its panel, haptics and
+response, not by whether the port prints.
 
-| Knob Page | CC | Parameter | Description |
-|-----------|-----|-----------|-------------|
-| 1 | 0 | ch1 gain | Track A video level |
-| 1 | 1 | feedback | Frame-to-frame feedback amount |
-| 1 | 2 | ch2 gain | Track B video level |
-| 2 | 3 | fb x | Feedback horizontal offset |
-| 2 | 4 | fb zoom | Feedback zoom/scale |
-| 2 | 5 | fb y | Feedback vertical offset |
-| 3 | 6 | fb rotate | Feedback rotation angle |
-| 3 | 7 | low key | Luminance keying low threshold |
-| 3 | 8 | hi key | Luminance keying high threshold |
+## Hardware notes (production 8 MB units)
 
-### CH 1 — Track A / CH 2 — Track B
+- ESP32-S3, 8 MB GD flash on production boards; the Feather ESP32-S3 TFT reference board in the
+  same firmware family has 4 MB. Sleepy calls the firmware "H2ctl".
+- Arduino-ESP32 on ESP-IDF v4.4.5, NimBLE.
+- USB IDs: **303a:1001** in the ROM bootloader (programming mode), **239a:811d** when the app runs.
+- The BLE MAC doubles as the USB serial string, `24:ec:4a:22:75:9c` on this unit. It lives in
+  NVS as `cal_mac`, alongside `cal_data` and `cal_version`. A stock 0x0 flash of a vendor image
+  blanks NVS and loses all three.
+- Encoders are APA102 ring LEDs plus a DRV2605 haptic driver; a `HARDWARE ERROR: HAPTICS NOT
+  INITIALIZED` string in a build means the haptic init failed, and the usual cause is a damaged
+  or wrong-board build, not the hardware.
 
-Same CC layout as the standard MIDI CC map. See [midi-cc.md](midi-cc.md) for full parameter details. Parameters vary by loaded shader.
+## Firmware update, short form
 
-Mezzz knob banks offset CC index by 8 per page:
+1. Sign in, choose v2.9, "Download .bin".
+2. Splice the factory NVS back into the image (or accept a calibration and MAC reset and
+   recalibrate after).
+3. Programming mode: hold the center button while switching the unit off and then on. No LEDs,
+   but the port appears as 303a:1001.
+4. `esptool --port /dev/ttyACM0 --before no-reset --after watchdog-reset write-flash 0x0 <image>`
+5. Confirm the MAC in `lsusb -v` is unchanged, then test panel, haptics, L/R and encoders.
 
-| Bank | CC Range |
-|------|----------|
-| 1 | CC 0–7 |
-| 2 | CC 8–15 |
-| 3 | CC 16–23 |
-| 4 | CC 24–31 |
-| ... | ... |
+Full procedure, verification, rollback and the exact image facts:
+[firmware.md](mdc:references/firmware.md)
 
-For Hypno 2, banks 1–3 cover the Main track (CH 16) and Track A/B (CH 1/2) parameters.
+## Troubleshooting
 
-## Mezzz Hardware Controls
-
-### Knobs (8x haptic encoders)
-
-| Action | Function |
-|--------|----------|
-| Turn | Send CC value (haptic buzz on valid change; no buzz at boundary) |
-| Tap | Open that knob's parameter page |
-| Hold (timer) | Init patch (sends 0 on all CCs for that channel) |
-| Press + Turn | Send alternate CC (offset +64 from base) — useful for mod CCs |
-
-### Center Button
-
-| Action | Function |
-|--------|----------|
-| Tap | Show map overlay (active page controls) |
-| Tap (no connection) | Show battery voltage |
-| Hold + Turn Knob | Access global settings |
-| Hold + L/R Hold (timer) | Save user CC map (teal / magenta) |
-| Hold + Tap L/R | Send program change (increment/decrement) |
-
-### L / R Side Buttons
-
-| Action | Function |
-|--------|----------|
-| Hold L or R | Change MIDI channel (dark LED = active channel #) |
-| Hold L + R | Toggle gyroscope ON/OFF (center LED = red when active) |
-
-### Gyroscope
-
-- Center LED red: 4D rotation data sent via sysex
-- Active only when Bluetooth is connected
-- Map to feedback position, rotation, or any orientation-controlled parameter
-
-## Trigger Pages (Mezzz Firmware 1.4+)
-
-| Action | Function |
-|--------|----------|
-| Hold 2 neighboring encoders | Open one of 8 trigger pages (6 notes each = 48 total) |
-| Tap center (in trigger page) | Lock trigger page UI (no need to hold encoders) |
-| Tap center again | Unlock and return to regular knob pages |
-
-Use trigger pages to recall Hypno 2 presets, launch clips, or play sounds chromatically.
-
-## Program Changes and Presets
-
-Hold center button + tap a side button to send program changes. On Hypno 2, this switches between presets stored in `VIDOS-Resources/Presets/`.
-
-## User CC Map Save/Recall
-
-| Action | Function |
-|--------|----------|
-| Center hold + L or R hold (timer) | Save user CC map (teal = L, magenta = R) |
-| Hold L or R at startup | Recall saved CC map |
-
-## Practical Workflow Tips
-
-1. Start on CH 16 (Hypno Emulation Mode) for live mixer/feedback control — maps to Hypno's own knob layout
-2. Switch to CH 1 or CH 2 to tweak individual track parameters (shader frequency, rotation, crop, color)
-3. Use press+turn on any knob to access the mod CC for that parameter (CC offset +64) — set modulation depth without touching the screen
-4. Use the gyroscope (hold L+R to toggle) for gestural control — tilt/rotate Mezzz to send orientation data as MIDI CCs
-5. Save your Mezzz CC map for Hypno sessions: center hold + L/R hold (timer)
-6. If lost, tap center button to see the map overlay
-
-## References
-
-- Mezzz manual: https://docs.sleepycircuits.com/mezzz/manual
-- Mezzz PDF (V1.4): https://www.dropbox.com/scl/fi/lnbu7nvizg67lt33c3rl4/MezzzManualV1.4.pdf
-- Video — Mezzz + Hypno wireless control: https://www.youtube.com/watch?v=BZgiaMgilzw
-- Video — Mezzz connection guide: https://www.youtube.com/watch?v=XKuClE_gv1Q
-- Video — Mezzz + vidOS tutorial: https://www.youtube.com/watch?v=dzWRLWQJRaw
-- Blank printable Mezzz channel map: https://www.dropbox.com/scl/fi/zgb29pcgrdwez79pgohym/Blank-Mezz-Map-100.jpg
+| Symptom | Cause and fix |
+|---|---|
+| No serial port at all | Not in programming mode, or a charge-only cable. Hold center while powering on, use the included data cable |
+| Port visible, no data | Normal in 2.0 and 2.9. Check the panel instead |
+| Panel dark after a flash | Roll the app slot back to the factory build, then use a newer vendor image; the 2.8.0 build in the vidOS bundle does this on 8 MB units |
+| Haptics dead, panel alive | IMU or haptic calibration lost. The web flasher offers IMU calibration on first boot after a flash; do it |
+| Center button turns random off by itself | Fixed in 2.9 |
+| Encoders jump two pages | Known 2.6 behaviour; 2.7 changed page nav to raw off-by-one |
+| IMU does nothing after upgrading | NVS axis maps were reset by the upgrade. Re-arm axis per encoder |

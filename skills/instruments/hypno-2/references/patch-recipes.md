@@ -150,13 +150,59 @@ Write and test custom shaders on-device.
 
 > **Tip:** Copy working shaders from the factory library as starting templates. The 5 classic Hypno 1 shapes (`sin.frag`, `tan.frag`, `poly.frag`, `circle.frag`, `noise.frag`) are good reference examples.
 
+## 13. Offline render (2.5)
+
+1. Set the patch up live until it looks right.
+2. Record button on Main. Hold it to toggle quantized recording, so takes start on the bar.
+3. Play the set; moves, gestures and MIDI are captured into a small `.vperf` in `Recordings/Offline/`.
+4. Stop, then **EXPORT NOW** (or select the `.vperf` later and choose Export).
+5. Pick resolution up to 1080p, 20/30/60 fps, quality, **SMOOTH** or **FAITHFUL** timing, and
+   supersampling when the resolution allows it.
+6. The `.mp4` lands in `Recordings/Export/`; a progress bar runs along the screen edge.
+
+SMOOTH evens out motion for a clean loop. FAITHFUL keeps your exact frames and timing for
+performance documentation. Export runs off the performance file, so the speed slider and the
+framerate CC are baked in exactly as played.
+
+## 14. 3D scene from nothing (2.5)
+
+1. Channel 1, Model tab, First Page shows the 3D browser: recent models, then stock content.
+2. Load a model, terrain or a font (a font starts 3D Text, type with the keyboard).
+3. Set the material: Rock, Sand, Snow or your own folder with `material.json`.
+4. Transform tab: move, turn, scale; the padlock ties the three scale axes.
+5. Main, Scene tab: set the camera fly position and rotation, enable motion blur for speed.
+6. Main, Sky tab: pick a drawn or photo sky, then set sun time, sun colour, clouds, stars.
+7. Modulate: an LFO on twist and bend reads best; put one gesture on camera rotation.
+8. Mix back into the feedback loop on Main with feedback around 0.4 for depth.
+
+Terrains are cheaper than models and react well to height, sea level and fog modulation.
+
+## 15. Gesture performance (2.5)
+
+1. Put any generator on Channel 1 and one on Channel 2. Mix them in Main.
+2. Open a parameter, select a gesture badge, set gain, then smooth to taste.
+3. Repeat for one gesture per interesting parameter; six is usually too many to control.
+4. Full screen with a short tap, perform with drag/pinch/rotate, tap again to come out.
+5. Record the performance to `.vperf`, then export at 1080p60.
+
+## 16. Colour and lumakey mix (2.5)
+
+1. Load two clips, one per channel, and mix in Main with feedback.
+2. Main, last page: set color1 and color2 offsets, tap the label for the H/C/L wheel.
+3. Main page 4: `dj key 1` and `dj key 2` are brightness keys per channel; `fb key` keys the
+   picture feeding back.
+4. Modulate hue on color1 with an LFO for slow drift, and smooth on the key for soft edges.
+
+Keys accept negative gain, which gives an inverted or difference-style mix.
+
 ## Resources
 
-- PDF manual: `~/Downloads/current_music_docs/Hypno 2 Manual (V0.100).pdf`
-- Online manual: https://docs.sleepycircuits.com/hypno2
-- GitBook docs: https://sleepycircuits.gitbook.io/sleepy-circuits/hypno2/hypno-2-manual
+- Manual (authority, V2.5): https://docs.sleepycircuits.com/sleepy-docs/hypno-2-manual
+- Firmware / patch notes: https://docs.sleepycircuits.com/sleepy-docs/hypno-2-firmware
+- FAQ and troubleshooting: `.../hypno-2-faq`, `.../hypno-2-troubleshooting`
 - Product page: https://sleepycircuits.com/hypno-2
-- FAQ: https://sleepycircuits.gitbook.io/sleepy-circuits/hypno2/hypno-2-faq
-- Firmware: https://sleepycircuits.gitbook.io/sleepy-circuits/hypno2/hypno-2-firmware
 - Forum: https://forum.sleepycircuits.com/
 - Matrix chat: #sleepycircuits:matrix.org
+
+The GitBook mirror under `sleepycircuits.gitbook.io` and the V0.100 PDF describe 1.x/2.0 and
+contradict the current UI. Use docs.sleepycircuits.com only.

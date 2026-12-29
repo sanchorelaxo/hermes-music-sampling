@@ -54,15 +54,18 @@ Settings → "Go to Desktop" switches to Raspberry Pi OS. Return via VIDOS deskt
 
 ## Settings Pages
 
+Gear icon, top left. Tabs run System, Video, Audio, Network, Bluetooth, MIDI, Storage, Cloud.
+
 | Tab | Key Controls |
 |-----|-------------|
-| System | Firmware version, date/time, storage usage, "Go to Desktop", "Expand Filesystem" |
-| Video | HDMI output resolution (detected from display) |
-| Audio | Output device enable/disable per HDMI port and USB device |
+| System | Firmware version (turns into an Update button when one is available; `v2.5.2` on a current unit), date/time, storage usage, Offline Record, Assignment Popup, Web Search, "Go to Desktop", "Expand Filesystem" |
+| Video | HDMI resolution (detected from the display), render scale and the auto optimizer |
+| Audio | Output device enable/disable per HDMI port and USB device, input selection |
 | Network | Wi-Fi ON/OFF, scan, connect with on-screen keyboard |
 | Bluetooth | ON/OFF, pair MIDI controllers |
-| MIDI Devices | Per-device In/Out toggles, sync enable, Bluetooth Peripheral auto-connects |
+| MIDI | Per-device In/Out toggles, sync, Bluetooth Peripheral, MTC follow/send and frame rate, MIDI Clock with Song Position |
 | Storage | Samba ON/OFF (smb://hypno2.local), USB drive list |
+| Cloud | Sleepy Cloud sign-in, download and upload of media, downloads show progress on the blue edge bar |
 
 ## Clock / BPM (Global)
 
@@ -70,21 +73,38 @@ Access by tapping BPM value in top-right corner.
 
 | Encoder | Parameter | Values |
 |---------|-----------|--------|
-| Left | BPM | Internal tempo |
-| Center | SRC (source) | OFF, AUTO, INT, EXT, CLK (MIDI clock) |
-| Right | LEN (length) | Sequence length for clock-synced recording |
+| Left | BPM | Internal tempo (shows "ext" when following an external clock) |
+| Center | SRC (source) | OFF, INT, EXT (MIDI clock), CLK (analog jack), LNK (System Link) |
+| Right | LEN (length) | Sequence length for clock-synced recording, default 4 |
 
-When Channel 1 or 2 is selected: Left encoder sets that channel's BPM.
+When Channel 1 or 2 is selected: Left sets that channel's BPM, Center is **SYNC** (match the
+master tempo, or half/double, whichever is nearest), Right is **MODE** (VARISPEED changes pitch
+with speed, STRETCH keeps it).
 
 ## File Format Support
 
 | Type | Formats | Notes |
 |------|---------|-------|
-| Image | JPEG, PNG (transparency), BMP, GIF, SVG | SVG cached at multiple scales |
-| Video | MP4 (H.264/H.265), MOV, WebM | Must be decoded before use in channels |
-| Audio | WAV, MP3, OGG, FLAC | WAV primary for mixing |
-| Shader | .frag (GLSL fragment shaders) | Live editing in built-in editor |
-| Preset | .json | Full system state (params, modulation, MIDI) |
+| Image | JPEG (EXIF orientation), PNG (alpha), BMP, GIF, WebP, SVG | SVG cached at several scales |
+| Video | MP4 (H.264/H.265), MOV, WebM, MKV, AVI | **Load plays straight away**; Decode is optional and gives the fastest scrubbing and reverse, tall video is scaled to 720 |
+| Audio | WAV, MP3, OGG, FLAC | Extracted from a video automatically on first load |
+| 3D model | OBJ, STL, GLB, glTF | Shown in the channel colour; file textures, materials and animation ignored; very dense models load reduced |
+| Terrain | .terrain | Stock set plus your own; water, seasons, fog |
+| Sky | JPG, PNG, WebP, HDR, EXR, .sky | 2:1 panorama or a 6-face cube as cross or strip; `.sky` is a small JSON naming a sky and its knob start values |
+| Material | folder with `material.json` + `colour_1024.jpg` (and optional height, normal, rough, ao) | Worn by models, 3D text, particles, flat pictures |
+| Font | TTF, OTF, TTC | Loading one starts a 3D Titler on the channel |
+| Shader | .frag (GLSL), .fs / .isf (ISF) | GLSL has a live editor; ISF builds its knobs from INPUTS |
+| Text | TXT, MD, JSON, LOG, code files | View with syntax highlighting; MD renders; PDF too |
+| Preset | .json | Main presets in `Presets/`, channel presets in `Presets/channel/` |
+| Recording | .mov (live), .vperf (offline), .mp4 (export) | `Recordings/`, `Recordings/Offline/`, `Recordings/Export/` |
+
+## Storage layout (verified on a 2.5.2 unit)
+
+`/home/pi/Documents/VIDOS-Resources/` holds `Videos`, `Shaders`, `Presets` (with `channel/`),
+`Recordings` (with `Offline/`, `Export/`), `Screenshots`, `Timelines`, `Library`, `Downloads`.
+Screenshots are saved with the right encoder. USB drives mount automatically but media on them
+has to be moved onto the Hypno 2 before a channel will load it (shaders, presets, models and
+skies load straight from a drive).
 
 ## Playback Modes
 
